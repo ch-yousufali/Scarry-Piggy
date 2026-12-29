@@ -1,0 +1,16 @@
+# Local Blender recovery files
+*.blend[0-9]*
+*.blend@
+*.blend~
+*.autosave
+# Local design inputs and review output
+[Rr][Ee][Ff]/
+[Rr]eferences/
+[Vv]iews/
+[Rr]enders/
+[Pp]reviews/
+*.mp4
+# Local caches
+.DS_Store
+Thumbs.db
+__pycache__/
