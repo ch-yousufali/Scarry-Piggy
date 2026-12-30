@@ -1,21 +1,40 @@
 # Mobile import guide
 
-Copy the FBXs and the matching textures directory from each Mobile folder. Each character includes a Blender source and two rigged exports. LOD0 carries the close view. Switch to LOD1 at a distance. Use one skeleton and remap the second set of skinned renderers to the matching bones when setting up an LOD Group in Unity. When testing, start with LOD1 below 15% of screen height. Check the switch on the target device, especially the eyes, apron and hands.
+## Characters
 
-| Character | LOD0 triangles | LOD1 triangles | Bones | Color maps | Motion |
-| --- | ---: | ---: | ---: | --- | --- |
-| [Max](../Assets/Characters/Max/Mobile) | 8,166 | 3,365 | 41 | 2 × 1024, 1 × 512 | A-pose, ready for animation |
-| [Piggy](../Assets/Characters/Piggy/Mobile) | 8,253 | 4,091 | 39 | 3 × 1024, 1 × 512 | Two one-frame poses |
-| [Bram](../Assets/Characters/Bram/Mobile) | 9,098 | 4,299 | 25 | 1 × 1024 | Forward and in-place walk cycles |
+Use the two rigged FBXs in each Low-Poly folder with the neighboring textures directory. Each Original folder contains a full Blender scene, an FBX and the full textures. Accessories are separate prop exports. Keep their relative paths to the original textures intact.
 
-These are triangle counts after FBX reimport in Blender 5.3.1, including equipped items. Each mesh uses up to four bone influences per vertex. Both distances share the same color maps. Use a simple shader, mipmaps and texture compression supported by the phone. Keep the full-size sources outside the runtime build.
+| Character | Full triangles | LOD0 | LOD1 | Bones | Separate item |
+| --- | ---: | ---: | ---: | ---: | --- |
+| [Max](../Assests/Models/Characters/Max/Low-Poly) | 81,194 | 10,312 | 4,675 | 41 | Backpack |
+| [Lilly](../Assests/Models/Characters/Lilly/Low-Poly) | 18,564 | 10,654 | 4,703 | 42 | Backpack |
+| [Piggy](../Assests/Models/Characters/Piggy/Low-Poly) | 38,024 | 9,001 | 5,103 | 39 | Bat and buckles |
+| [Farmer](../Assests/Models/Characters/Farmer/Low-Poly) | 14,274 | 10,274 | 4,706 | 41 | Hat |
+| [Monster](../Assests/Models/Characters/Monster/Low-Poly) | 16,462 | 10,804 | 4,698 | 41 | Armor |
+| [Piggy’s daughter](../Assests/Models/Characters/Piggy-Childs/Girl/Low-Poly) | 17,430 | 10,820 | 4,706 | 41 | Shoes |
+| [Piggy’s son](../Assests/Models/Characters/Piggy-Childs/Boy/Low-Poly) | 16,094 | 10,820 | 4,706 | 41 | Shoes |
 
-Max was modeled from the supplied three views. His backpack can be hidden independently. The full Max and Piggy models include normal maps in their own textures folders. The mobile versions use color maps only. Bram uses a baked color atlas from the archived [walk study](../Archive/Characters/Bram/Bram_Walk.blend). His rig is scaled to 35% of the study, about 1.93 m tall during the walk. Keep the imported scale. Find individual item exports in [Max’s accessories](../Assets/Characters/Max/Accessories), [Piggy’s accessories](../Assets/Characters/Piggy/Accessories) and [Bram’s accessories](../Assets/Characters/Bram/Mobile/Accessories).
+Counts include equipped items after FBX reimport in Blender 5.3.1. The seven character rigs use up to four bone influences per vertex. Lilly has a ponytail bone. Piggy retains two single-frame poses and a bat attached to his hand. The other six use rest poses. Supply movement clips separately.
 
-## Farmhouse
+For Unity, start with one skeleton per character and map both detail levels by bone name. Test the LOD1 switch around 15% of screen height, especially the hands and faces. Both levels share color textures. Enable mipmaps and use device-compatible compression. Exclude original sources and unused accessories from the runtime build.
 
-The [mobile assembly](../Assets/Environment/Complete%20Environment/Mobile/Farmhouse_Mobile.fbx) contains 144,594 triangles in 427 meshes. The full assembly contains 829,343 triangles in 2,407 meshes. Static parts are grouped within each module. Hinges, gates and the wind wheel retain their pivots. The separate props are editable replacements for objects already included in the environment.
+## Environment
 
-Use the assembly as the placement reference. For a streamed level, copy each numbered root transform to its corresponding [separate module](../Assets/Environment/Complete%20Environment/Mobile/Separate%20Rooms). Remove the reference assembly before playing. Limit active rooms to those visible or reachable through the next doorway. The farmyard and orchard together use 45,353 triangles, so exclude them when the cellar blocks the view. Use simple colliders and baked lighting where possible.
+Open [Complete-Env.blend](../Assests/Models/Environment/Original/Complete-Env.blend) for the editable farm, lighting and cameras. The [full FBX](../Assests/Models/Environment/Original/Wicker_End_Assembly.fbx) contains 888,769 triangles in 2,584 meshes. The [mobile assembly](../Assests/Models/Environment/Low-Poly/Farmhouse_Mobile.fbx) contains 203,766 triangles in 528 meshes. Each includes 11 rigged occupants. The two children seated in the cell are simplified models for the environment. For close shots, replace them with the individual rigs above and pose them for the scene.
 
-The exports were checked after moving the files and disabling automatic texture search. Rig deformation, texture links and module placement were checked in Blender. Unity setup, draw calls, memory and frame times still need testing in the game on a low-end phone.
+Use the assembly for placement. For streaming, copy each numbered root transform to the corresponding [mobile module](../Assests/Models/Environment/Low-Poly/Separate%20Rooms). The [placement table](RoomPlacement.csv) gives Blender coordinates in metres with Z up and the build sheet number for each module. Apply the same axis conversion used for the FBX when importing the table. Remove the assembly when using the separate rooms. The [126 prop files](../Assests/Models/Environment/Accessories) include replacements for props already in the rooms and reference the Original/Textures directory.
+
+| Build sheet | Modules | Location |
+| --- | --- | --- |
+| 1–2 | 14–19 and 01 | Yard, gate, barn, veranda and front door |
+| 3–9 | 01–09 and 13 | Ground floor and roof |
+| 10–12 | 20–23 | Store passage and Max’s three hiding rooms |
+| 13–14 | 10–12 | Stairs, cellar passage and cages |
+| 15–17 | 24–26 | Silent route, forbidden corridor and lab door |
+| 18–23 | 27–32 | Lab entrance, prisoners, chemicals, children, Farmer and central hall |
+| 24–28 | 33–37 | Hook, chain and switch vaults, Farmer’s cage and exit |
+| Ducts 1–2 | 38–39 | Cellar and laboratory ducts |
+
+In the assembled FBX, the two child armatures are top-level objects to preserve skinning. In the editable scene and module 30 they belong to the room. Use the module for streaming. Preserve door, gate, grille and wind wheel pivots when creating prefabs.
+
+Limit active geometry to visible rooms. The mobile yard and orchard together account for 45,353 triangles. Use simple colliders and bake static lighting. Blender reimport checks cover texture paths, weights, module locations and triangle totals. Gameplay triggers, AI, animation playback in Unity, draw calls, memory and frame times on phones require separate game-side work.
