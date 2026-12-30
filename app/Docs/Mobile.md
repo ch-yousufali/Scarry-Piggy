@@ -6,29 +6,23 @@ Use the two rigged FBXs in each Low-Poly folder with the neighboring textures di
 
 | Character | Full triangles | LOD0 | LOD1 | Bones | Separate item |
 | --- | ---: | ---: | ---: | ---: | --- |
-| [Piggy](../Assets/Characters/Piggy/Low-Poly) | 38,024 | 9,001 | 5,103 | 39 | Bat and buckles |
-| [Farmer](../Assets/Characters/Farmer/Low-Poly) | 14,274 | 10,274 | 4,706 | 41 | Hat |
-| [Piggy’s daughter](../Assets/Characters/Piggy-Childs/Girl/Low-Poly) | 17,430 | 10,820 | 4,706 | 41 | Shoes |
-| [Piggy’s son](../Assets/Characters/Piggy-Childs/Boy/Low-Poly) | 16,094 | 10,820 | 4,706 | 41 | Shoes |
+| [Max](../Assests/Models/Characters/Max/Low-Poly) | 81,194 | 10,312 | 4,675 | 41 | Backpack |
+| [Lilly](../Assests/Models/Characters/Lilly/Low-Poly) | 18,564 | 10,654 | 4,703 | 42 | Backpack |
+| [Piggy](../Assests/Models/Characters/Piggy/Low-Poly) | 38,024 | 9,001 | 5,103 | 39 | Bat and buckles |
+| [Farmer](../Assests/Models/Characters/Farmer/Low-Poly) | 14,274 | 10,274 | 4,706 | 41 | Hat |
+| [Monster](../Assests/Models/Characters/Monster/Low-Poly) | 16,462 | 10,804 | 4,698 | 41 | Armor |
+| [Piggy’s daughter](../Assests/Models/Characters/Piggy-Childs/Girl/Low-Poly) | 17,430 | 10,820 | 4,706 | 41 | Shoes |
+| [Piggy’s son](../Assests/Models/Characters/Piggy-Childs/Boy/Low-Poly) | 16,094 | 10,820 | 4,706 | 41 | Shoes |
 
-Counts include equipped items after FBX reimport in Blender 5.3.1. The four character rigs use up to four bone influences per vertex. Piggy retains two single-frame poses and a bat attached to his hand. The other three use rest poses. Supply movement clips separately.
+Counts include equipped items after FBX reimport in Blender 5.3.1. The seven character rigs use up to four bone influences per vertex. Lilly has a ponytail bone. Piggy retains two single-frame poses and a bat attached to his hand. The other six use rest poses. Supply movement clips separately.
 
 For Unity, start with one skeleton per character and map both detail levels by bone name. Test the LOD1 switch around 15% of screen height, especially the hands and faces. Both levels share color textures. Enable mipmaps and use device-compatible compression. Exclude original sources and unused accessories from the runtime build.
 
-### Max and Bram
-
-Use the Mobile folders for these two characters. Bram uses a baked color atlas from the archived [walk study](../Archive/Characters/Bram/Bram_Walk.blend). Keep the imported scale.
-
-| Character | LOD0 triangles | LOD1 triangles | Bones | Color maps | Motion |
-| --- | ---: | ---: | ---: | --- | --- |
-| [Max](../Assets/Characters/Max/Mobile) | 8,166 | 3,365 | 41 | 2 × 1024, 1 × 512 | A-pose, ready for animation |
-| [Bram](../Assets/Characters/Bram/Mobile) | 9,098 | 4,299 | 25 | 1 × 1024 | Forward and in-place walk cycles |
-
 ## Environment
 
-Open [Complete-Env.blend](../Assets/Environment/Complete%20Environment/Original/Complete-Env.blend) for the editable farm, lighting and cameras. The [full FBX](../Assets/Environment/Complete%20Environment/Original/Wicker_End_Assembly.fbx) contains 888,769 triangles in 2,584 meshes. The [mobile assembly](../Assets/Environment/Complete%20Environment/Low-Poly/Farmhouse_Mobile.fbx) contains 203,766 triangles in 528 meshes. Each includes 11 rigged occupants. The two children seated in the cell are simplified models for the environment. For close shots, replace them with the individual rigs above and pose them for the scene.
+Open [Complete-Env.blend](../Assests/Models/Environment/Original/Complete-Env.blend) for the editable farm, lighting and cameras. The [full FBX](../Assests/Models/Environment/Original/Wicker_End_Assembly.fbx) contains 888,769 triangles in 2,584 meshes. The [mobile assembly](../Assests/Models/Environment/Low-Poly/Farmhouse_Mobile.fbx) contains 203,766 triangles in 528 meshes. Each includes 11 rigged occupants. The two children seated in the cell are simplified models for the environment. For close shots, replace them with the individual rigs above and pose them for the scene.
 
-Use the assembly for placement. For streaming, copy each numbered root transform to the corresponding [mobile module](../Assets/Environment/Complete%20Environment/Low-Poly/Separate%20Rooms). The [placement table](RoomPlacement.csv) gives Blender coordinates in metres with Z up and the build sheet number for each module. Apply the same axis conversion used for the FBX when importing the table. Remove the assembly when using the separate rooms. The [126 prop files](../Assets/Environment/Complete%20Environment/Accessories) include replacements for props already in the rooms and reference the Original/Textures directory.
+Use the assembly for placement. For streaming, copy each numbered root transform to the corresponding [mobile module](../Assests/Models/Environment/Low-Poly/Separate%20Rooms). The [placement table](RoomPlacement.csv) gives Blender coordinates in metres with Z up and the build sheet number for each module. Apply the same axis conversion used for the FBX when importing the table. Remove the assembly when using the separate rooms. The [126 prop files](../Assests/Models/Environment/Accessories) include replacements for props already in the rooms and reference the Original/Textures directory.
 
 | Build sheet | Modules | Location |
 | --- | --- | --- |
