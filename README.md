@@ -9,16 +9,16 @@ Using sound-based stealth, hiding spots, distractions, and clever traps, your mi
 
 ## Mobile game assets
 
-Start with the Mobile folders under [Max](app/Assets/Characters/Max/Mobile), [Piggy](app/Assets/Characters/Piggy/Mobile), [Bram](app/Assets/Characters/Bram/Mobile) and the [farmhouse](app/Assets/Environment/Complete%20Environment/Mobile). The [mobile import guide](app/Docs/Mobile.md) lists triangle counts, animation clips, texture sizes and placement instructions.
+Use the Low-Poly folders for [Piggy](app/Assets/Characters/Piggy/Low-Poly), [Farmer](app/Assets/Characters/Farmer/Low-Poly), [both children](app/Assets/Characters/Piggy-Childs) and the [farmhouse](app/Assets/Environment/Complete%20Environment/Low-Poly). [Max](app/Assets/Characters/Max/Mobile) and [Bram](app/Assets/Characters/Bram/Mobile) use Mobile folders. The [mobile import guide](app/Docs/Mobile.md) lists triangle counts, animation clips, texture sizes and placement instructions.
 
 ## Art assets
 
-Start with [Farmhouse.blend](app/Assets/Environment/Complete%20Environment/Farmhouse.blend) for the editable environment and lighting. The [assembled FBX](app/Assets/Environment/Complete%20Environment/Wicker_End_Assembly.fbx) shows how the separate roots fit together.
+Start with [Complete-Env.blend](app/Assets/Environment/Complete%20Environment/Original/Complete-Env.blend) for the editable environment and lighting. The [assembled FBX](app/Assets/Environment/Complete%20Environment/Original/Wicker_End_Assembly.fbx) shows how the separate roots fit together.
 
 | Folder | Contents |
 | --- | --- |
 | [Characters](app/Assets/Characters) | Each character has an editable Blender file, rigged FBXs and external textures. Accessories are also available separately. |
-| [Farmhouse](app/Assets/Environment/Complete%20Environment) | Current environment, 19 separate [modules](app/Assets/Environment/Complete%20Environment/Separate%20Rooms) and 86 [reusable props](app/Assets/Environment/Complete%20Environment/Separate%20Props) with shared textures. |
+| [Farmhouse](app/Assets/Environment/Complete%20Environment) | Current environment, 39 separate [modules](app/Assets/Environment/Complete%20Environment/Original/Separate%20Rooms) and 126 [reusable props](app/Assets/Environment/Complete%20Environment/Accessories) with shared textures. |
 | [Abandoned House](app/Assets/Environment/Abandoned-House) | Earlier environment used by the [farm scene with Piggy](app/Assets/Scenes/Farm-With-Piggy). |
 | [Archive](app/Archive) | Bram, Blackthorn and the earlier Piggy source package. |
 | [Docs](app/Docs) | Room lists and environment planning. |
